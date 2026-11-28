@@ -1,0 +1,15 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: smart-waste-backend
+
+jwt:
+  secret: SmartWasteManagementSecretKeyForJWTSigning2026SuperSecureKey37
+  expirationMs: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.smartwaste: DEBUG

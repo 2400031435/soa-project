@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      cors-configurations:
+        '[/**]':
+          allowedOrigins: "*"
+          allowedMethods:
+            - GET
+            - POST
+            - PUT
+            - DELETE
+            - OPTIONS
+          allowedHeaders: "*"
+      routes:
+        # Route 1: Auth Microservice
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+
+        # Route 2: Bin Management Microservice
+        - id: bin-service
+          uri: lb://bin-service
+          predicates:
+            - Path=/api/v1/bins/**
+
+        # Route 3: Telemetry Sensor Logging Microservice
+        - id: telemetry-service
+          uri: lb://telemetry-service
+          predicates:
+            - Path=/api/v1/telemetry/**
+
+        # Route 4: Dispatch & Complaints Microservice
+        - id: dispatch-service
+          uri: lb://dispatch-service
+          predicates:
+            - Path=/api/v1/dispatch/**
+
+        # Route 5: AI Prediction & Route Solver Microservice
+        - id: ai-analytics-service
+          uri: lb://ai-analytics-service
+          predicates:
+            - Path=/api/v1/ai/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: SmartWasteManagementSecretKeyForJWTSigning2026SuperSecureKey37
+  expirationMs: 86400000
